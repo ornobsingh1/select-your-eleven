@@ -4,7 +4,7 @@ import "../Hero/Hero.css";
 const Hero = () => {
   return (
     <>
-      <div className="hero bg-black rounded-2xl">
+      <div className="hero bg-black rounded-2xl w-11/12 mx-auto">
         <div className="hero-content  ">
           <div className="max-w-md flex flex-col items-center justify-center py-8 text-center ">
             <img className="w-52 mb-5 rounded" src={heroImg} alt="" />
