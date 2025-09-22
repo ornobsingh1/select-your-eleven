@@ -4,7 +4,7 @@ import dollarImg from "../../assets/dollar.png";
 const Navbar = () => {
   return (
     <>
-      <div className="sticky top-0 z-10 w-11/12 mx-auto">
+      <div className="sticky top-0 z-10">
         <div className="navbar bg-white/30 backdrop-blur-lg rounded-b-md mb-4">
           <div className="navbar-start">
             <div className="dropdown">
