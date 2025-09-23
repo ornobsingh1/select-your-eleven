@@ -1,7 +1,7 @@
 import navImg from "../../assets/logo.png";
 import dollarImg from "../../assets/dollar.png";
 
-const Navbar = ({availableBalance}) => {
+const Navbar = ({ availableBalance }) => {
   return (
     <>
       <div className="sticky top-0 z-10 w-11/12 mx-auto">

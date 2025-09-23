@@ -1,10 +1,26 @@
 import { useState } from "react";
 
-const Player = ({ player, availableBalance, setAvailableBalance }) => {
+const Player = ({
+  player,
+  availableBalance,
+  setAvailableBalance,
+  purchasedPlayers,
+  setPurchasedPlayers,
+}) => {
   const [isSelected, setIsSelected] = useState(false);
 
   const { name, country, image, role, battingType, bowlingType, biddingPrice } =
     player;
+
+  const handlePlayers = (playerData) => {
+    if (availableBalance < playerData.biddingPrice) {
+      alert("Not Enough Coins!!");
+    }
+    setIsSelected(true),
+      setAvailableBalance(availableBalance - playerData.biddingPrice);
+
+    setPurchasedPlayers([...purchasedPlayers, playerData]) 
+  };
   return (
     <>
       <div className="card bg-base-100 shadow-sm border">
@@ -50,13 +66,7 @@ const Player = ({ player, availableBalance, setAvailableBalance }) => {
           <div className="card-actions">
             <button
               disabled={isSelected}
-              onClick={() => {
-                if (availableBalance < biddingPrice) {
-                  alert("Not Enough Coins!!");
-                }
-                setIsSelected(true),
-                  setAvailableBalance(availableBalance - biddingPrice);
-              }}
+              onClick={() => handlePlayers(player)}
               className="btn bg-[#E7FE29] hover:bg-[#fbfe9e] duration-300 ease-in-out"
             >
               {isSelected ? "Selected" : "Choose Player"}

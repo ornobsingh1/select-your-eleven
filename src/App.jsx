@@ -15,6 +15,7 @@ const playersPromise = fetchPlayers();
 function App() {
   const [toggle, setToggle] = useState(true);
   const [availableBalance, setAvailableBalance] = useState(100000);
+  const [purchasedPlayers, setPurchasedPlayers] = useState([]);
 
   return (
     <>
@@ -43,13 +44,16 @@ function App() {
         <Suspense
           fallback={<span className="loading loading-bars loading-lg"></span>}
         >
-          <AvailablePlayers availableBalance={availableBalance}
+          <AvailablePlayers
+            setPurchasedPlayers={setPurchasedPlayers}
+            purchasedPlayers={purchasedPlayers}
+            availableBalance={availableBalance}
             setAvailableBalance={setAvailableBalance}
             playersPromise={playersPromise}
           />
         </Suspense>
       ) : (
-        <SelectedPlayers />
+        <SelectedPlayers purchasedPlayers={purchasedPlayers} />
       )}
     </>
   );
