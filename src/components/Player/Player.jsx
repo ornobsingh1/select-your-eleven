@@ -14,7 +14,7 @@ const Player = ({
 
   const handlePlayers = (playerData) => {
     if (availableBalance < playerData.biddingPrice) {
-      alert("Not Enough Coins!!");
+      return alert("Not Enough Coins!!");
     }
     setIsSelected(true),
       setAvailableBalance(availableBalance - playerData.biddingPrice);

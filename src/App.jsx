@@ -17,13 +17,25 @@ function App() {
   const [availableBalance, setAvailableBalance] = useState(100000);
   const [purchasedPlayers, setPurchasedPlayers] = useState([]);
 
+  const removePlayer = (p) => {
+    const filteredData = purchasedPlayers.filter(
+      (ply) => ply.playerId !== p.playerId
+    );
+    setPurchasedPlayers(filteredData);
+    setAvailableBalance(availableBalance + p.biddingPrice);
+  };
+
   return (
     <>
       <Navbar availableBalance={availableBalance} />
       <Hero />
 
-      <div className="border-2 border-red-300 w-11/12 mx-auto my-7 flex justify-between items-center">
-        <h1 className="text-xl font-semibold">Available Players</h1>
+      <div className="w-11/12 mx-auto my-7 flex justify-between items-center">
+        <h1 className="text-xl font-semibold">
+          {toggle
+            ? "Available Players"
+            : `Selected Players(${purchasedPlayers.length}/6)`}
+        </h1>
         <div className="flex gap-3">
           <button
             onClick={() => setToggle(true)}
@@ -35,7 +47,7 @@ function App() {
             onClick={() => setToggle(false)}
             className={`btn ${toggle || "bg-[#E7FE29]"}`}
           >
-            Selected <span>(0)</span>
+            Selected <span>({purchasedPlayers.length})</span>
           </button>
         </div>
       </div>
@@ -53,7 +65,10 @@ function App() {
           />
         </Suspense>
       ) : (
-        <SelectedPlayers purchasedPlayers={purchasedPlayers} />
+        <SelectedPlayers
+          removePlayer={removePlayer}
+          purchasedPlayers={purchasedPlayers}
+        />
       )}
     </>
   );
