@@ -10,13 +10,15 @@ const fetchPlayers = async () => {
   return res.json();
 };
 
+const playersPromise = fetchPlayers();
+
 function App() {
   const [toggle, setToggle] = useState(true);
+  const [availableBalance, setAvailableBalance] = useState(100000);
 
-  const playersPromise = fetchPlayers();
   return (
     <>
-      <Navbar />
+      <Navbar availableBalance={availableBalance} />
       <Hero />
 
       <div className="border-2 border-red-300 w-11/12 mx-auto my-7 flex justify-between items-center">
@@ -41,7 +43,10 @@ function App() {
         <Suspense
           fallback={<span className="loading loading-bars loading-lg"></span>}
         >
-          <AvailablePlayers playersPromise={playersPromise} />
+          <AvailablePlayers availableBalance={availableBalance}
+            setAvailableBalance={setAvailableBalance}
+            playersPromise={playersPromise}
+          />
         </Suspense>
       ) : (
         <SelectedPlayers />

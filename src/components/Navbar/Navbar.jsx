@@ -1,7 +1,7 @@
 import navImg from "../../assets/logo.png";
 import dollarImg from "../../assets/dollar.png";
 
-const Navbar = () => {
+const Navbar = ({availableBalance}) => {
   return (
     <>
       <div className="sticky top-0 z-10 w-11/12 mx-auto">
@@ -68,7 +68,7 @@ const Navbar = () => {
               </ul>
             </div>
             <button className="btn flex items-center px-5 text-xs rounded-lg bg-[#fbfe9e]">
-              0 Coin
+              <span>{availableBalance}</span> <span>Coin</span>
               <img className="w-5" src={dollarImg} alt="coin img" />
             </button>
           </div>

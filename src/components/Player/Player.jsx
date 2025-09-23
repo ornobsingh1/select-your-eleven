@@ -1,4 +1,8 @@
-const Player = ({ player }) => {
+import { useState } from "react";
+
+const Player = ({ player, availableBalance, setAvailableBalance }) => {
+  const [isSelected, setIsSelected] = useState(false);
+
   const { name, country, image, role, battingType, bowlingType, biddingPrice } =
     player;
   return (
@@ -44,8 +48,18 @@ const Player = ({ player }) => {
           </div>
 
           <div className="card-actions">
-            <button className="btn bg-[#E7FE29] hover:bg-[#fbfe9e] duration-300 ease-in-out">
-              Choose Player
+            <button
+              disabled={isSelected}
+              onClick={() => {
+                if (availableBalance < biddingPrice) {
+                  alert("Not Enough Coins!!");
+                }
+                setIsSelected(true),
+                  setAvailableBalance(availableBalance - biddingPrice);
+              }}
+              className="btn bg-[#E7FE29] hover:bg-[#fbfe9e] duration-300 ease-in-out"
+            >
+              {isSelected ? "Selected" : "Choose Player"}
             </button>
           </div>
         </div>
