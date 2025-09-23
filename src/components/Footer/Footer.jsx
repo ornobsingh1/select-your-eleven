@@ -58,7 +58,7 @@ export default function Footer() {
           </div>
         </div>
         <aside className="flex justify-center items-center pt-16 pb-4 text-xs">
-          <p>Copyright © {new Date().getFullYear()} - All right reserved</p>
+          <p>Copyright © {new Date().getFullYear()} - All right reserved Arnob</p>
         </aside>
       </footer>
     </>

@@ -4,6 +4,8 @@ import AvailablePlayers from "./components/AvailablePlayers/AvailablePlayers";
 import Hero from "./components/Hero/Hero";
 import Navbar from "./components/Navbar/Navbar";
 import SelectedPlayers from "./components/SelectedPlayers/SelectedPlayers";
+import NewsletterSubscribe from "./components/NewsletterSubscribe/NewsletterSubscribe";
+import Footer from "./components/Footer/Footer";
 
 const fetchPlayers = async () => {
   const res = await fetch("/fakeData.json");
@@ -70,6 +72,9 @@ function App() {
           purchasedPlayers={purchasedPlayers}
         />
       )}
+
+      <NewsletterSubscribe />
+      <Footer />
     </>
   );
 }
