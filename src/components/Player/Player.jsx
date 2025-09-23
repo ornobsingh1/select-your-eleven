@@ -16,10 +16,13 @@ const Player = ({
     if (availableBalance < playerData.biddingPrice) {
       return alert("Not Enough Coins!!");
     }
+    if (availableBalance.length === 6) {
+      return alert("6 Players All Ready Selected!");
+    }
     setIsSelected(true),
       setAvailableBalance(availableBalance - playerData.biddingPrice);
 
-    setPurchasedPlayers([...purchasedPlayers, playerData]) 
+    setPurchasedPlayers([...purchasedPlayers, playerData]);
   };
   return (
     <>
